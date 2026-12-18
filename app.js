@@ -72,8 +72,8 @@ const tick=(from,to,ms)=>new Promise(r=>{const el=$("#cnt b"),n=24;let i=0;
  const h=setInterval(()=>{i++;el.textContent=Math.round(from+(to-from)*i/n);if(i>=n){clearInterval(h);r()}},ms/n)});
 
 function bills(){
- const tab=["elec","car","redeem"].includes(location.hash.slice(1))?location.hash.slice(1):"elec";
- const frame=()=>{const d=bd(),bal=earned(d)-d.used;
+ let tab;
+ const frame=()=>{tab=["elec","car","redeem"].includes(location.hash.slice(1))?location.hash.slice(1):"elec";const d=bd(),bal=earned(d)-d.used;
   main.innerHTML=`<div class="row"><div><h1 style="font-size:2.2rem">Bills & Credits</h1><p style="color:var(--m);margin:0">Reduce usage every month, earn ${CR} Green Credits per unit saved.</p></div><div class="chip">🌱 ${bal} credits · ₹${bal*CR}</div></div>
   <div style="margin:18px 0"><div class="tabs">${["elec","car"].map(t=>`<a href="#${t}" class="${tab==t?"on":""}">${T[t].tab}</a>`).join("")}<a href="#redeem" class="${tab=="redeem"?"on":""}">🎁 Redeem credits</a></div></div><div id="v"></div>`;
   tab=="redeem"?redeem(d,bal):ledger(tab,d)};
